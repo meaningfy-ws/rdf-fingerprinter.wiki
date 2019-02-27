@@ -32,6 +32,7 @@ Next is a list of possibly relevant projects:
 
 # Add VOID statistics report
 * take the SPARQL queries from the VOID spec
+* add a report on dependecy between namespaces (see already existing source code in another project)
 
 # Add alignment coverage report
 * given a source and target vocabulary and an aliment (in EDOAL or SKOS formats) provide statistics answering some questions as the following. 
@@ -49,6 +50,5 @@ Next is a list of possibly relevant projects:
 
 # Add ontology metrics from papers 
 * read few papers and add ontology metrics that apply to SKOS and other instance data 
-
 
 
