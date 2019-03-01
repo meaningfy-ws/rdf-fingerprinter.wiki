@@ -16,6 +16,10 @@ Next is a list of possibly relevant projects:
 * [RDF2HTML converter2](https://github.com/edmondchuc/RDF2HTML)
 * [BIB LOD to HTML](https://github.com/NatLibFi/bib-lod-ui)
 
+## Create XSL-FO reports
+* how about setting up a simple project which takes a structured set of Sparql queries, generated JSON structure with the sparql query results, which is then fed into the document templates using mustache templating language
+* once there is an xsl-fo document then it can be transformed into HTML, PDL, word, Markup, etc
+
 # Improve the reports for APs
 * revise the concepts
 
