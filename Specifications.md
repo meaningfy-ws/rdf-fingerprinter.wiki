@@ -1,8 +1,12 @@
 # Report generator class
 generates the final report gtom JINJA2 templates and generated/existent data
 
-# Configuration class
+# Configuration class reader
 reading /writign the config file
+```json
+{
+}
+```
 
 # Data cascading class
 eitehr with (1) CSV, (2) SPARQL queries text or (3) *.rq files with SPARQL text 
@@ -13,7 +17,7 @@ exampels:
 
 # Project reader
 
-```
+```bash
 /ProjectFolder
   /template
     /fragments
