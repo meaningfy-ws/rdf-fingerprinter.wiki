@@ -1,7 +1,5 @@
-# table of contents 
-
+# Table of contents 
 - [Report generator class](#report-generator-class)
-- [Data cascading class](#data-cascading-class)
 - [Data Source module](#data-source-module)
 - [Data generator module](#data-generator-module)
 - [Data Context class](#data-context-class)
@@ -17,11 +15,6 @@ variations of report generators:
 - HTML + JINJA2 - generates the final report gtom JINJA2 templates and generated/existent data
 - PyLatex - generates the final report based on hadcoded document structure
 - XML/XSL-FO + JINJA2 - generates an XML document ready for XSL-FO
-
-# Data cascading class
-eitehr with (1) CSV, (2) SPARQL queries text or (3) *.rq files with SPARQL text 
-exampels:
-
 
 # Data Source module 
 purpose: makes data available from various sources to the fingerprinter and allows writing the necessary data on disk. 
@@ -55,7 +48,7 @@ Example structure:
     }
 ```
 
-# cascading query module
+# Cascading query module
 purpose: provided a dataset and a configuration of cascading queries, execute the cascading queries according to the definition and generate a data context object 
 input: (a) a data source, (b) configuration of cascading queries
 output: data context 
@@ -148,19 +141,11 @@ output: generated report
 Example project structure:
 ```bash
 /ProjectFolder
-  /template
-    /fragments
-    /css
-    /js
-    main.html
-  /output
-  report.json
-```
-
-
-# Configuration class reader
-reading /writign the config file
-```json
-{
-}
+  /template # the folder where the HTML and JINJA templates live
+    /fragment # put all the document parts into this folder 
+    /css # optional import into HTML
+    /js  # optional import into HTML
+    main.html  # the main JINJA document that will be executed by the engine. it is also optional and may be configured in the config file
+  /output # where shall be output be written (eventually copying the additional css and js files)
+  report.json # configuration for all the project aspects
 ```
