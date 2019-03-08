@@ -1,11 +1,10 @@
 # Table of contents 
-- [Report generator class](#report-generator-class)
+- [Report generator module](#report-generator-module)
 - [Data Source module](#data-source-module)
 - [Data generator module](#data-generator-module)
 - [Data Context class](#data-context-class)
-- [cascading query module](#cascading-query-module)
+- [Cascading query module](#cascading-query-module)
 - [Project manager module](#project-manager-module)
-- [Configuration class reader](#configuration-class-reader)
 
 # Report generator module
 purpose: given a generated data context and a document template (e.g. mustache, jinja2) generate the final report.
