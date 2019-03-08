@@ -12,8 +12,49 @@ reading /writign the config file
 eitehr with (1) CSV, (2) SPARQL queries text or (3) *.rq files with SPARQL text 
 exampels:
 
-# Data generator class (probably the same , merge into previous one)
- executes the data cascade
+
+
+# Data Source module 
+purpose: makes data available from various sources to the fingerprinter and allows writing the necessary data on disk. 
+input: configuration specification as python dictionary
+output: (a) pandas dataframe or (b) rdflib graph
+variations of data sources: 
+- tabular - either (a) any flavours of CSV-like file or (b) a triple source + a SPARQL query
+- triples - either (a) any flavours of RDF files or (b) SPARQL endpoint
+
+# Data generator module
+purpose: build data context from the data sources such that it is directly usable in the template files
+input: data source(s) and eventually additional configuration
+output: data context - a python dictionary(-like) structure ready to be used in/by the document template
+variations of data sources: 
+- simple CSV 
+
+# Data Context class
+purpose: a class for keeping the data structure sain , always providing some (optional) contextual descriptions to the actual data object
+Example structure:
+```json
+"data": {
+        "context": {},
+        "data": [
+            {
+                "context": {},
+                "data": [
+                    1,
+                    2,
+                    3
+                ]
+            },
+            {
+                "context": {},
+                "data": [
+                    4,
+                    5,
+                    6
+                ]
+            }
+        ]
+    }
+```
 
 # Project reader
 
