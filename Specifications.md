@@ -12,9 +12,14 @@ exampels:
  executes the data cascade
 
 # Project reader
-`
+
+`bash
 /ProjectFolder
- - report.json
- - /template
- --
+  /template
+    /fragments
+    /css
+    /js
+    main.html
+  /output
+  report.json
 `
