@@ -1,3 +1,14 @@
+# table of contents 
+
+- [Report generator class](#report-generator-class)
+- [Data cascading class](#data-cascading-class)
+- [Data Source module](#data-source-module)
+- [Data generator module](#data-generator-module)
+- [Data Context class](#data-context-class)
+- [cascading query module](#cascading-query-module)
+- [Project manager module](#project-manager-module)
+- [Configuration class reader](#configuration-class-reader)
+
 # Report generator class
 generates the final report gtom JINJA2 templates and generated/existent data
 
