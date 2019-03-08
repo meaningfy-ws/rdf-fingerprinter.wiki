@@ -1,7 +1,3 @@
-:toc: macro
-:toc-title:
-:toclevels: 99
-
 # Report generator class
 generates the final report gtom JINJA2 templates and generated/existent data
 
