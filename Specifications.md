@@ -1,17 +1,9 @@
 # Report generator class
 generates the final report gtom JINJA2 templates and generated/existent data
 
-# Configuration class reader
-reading /writign the config file
-```json
-{
-}
-```
-
 # Data cascading class
 eitehr with (1) CSV, (2) SPARQL queries text or (3) *.rq files with SPARQL text 
 exampels:
-
 
 
 # Data Source module 
@@ -86,11 +78,57 @@ Example: configuration of cascading queries. The purpose of this cascading query
 
 Example: resulting data source from executing
 ```json
+"results": [
+        {
+            "@type": "QueryResult",
+            "@id": "qr1",
+            "query_id": "cascade1",
+            "bindings": {
+                "s": "<http://publications.europa.eu/resource/authority/human-sex>"
+            },
+            "result_set": "pandas object with the query results {?class_c : [1,2,3]}",
+            "cascade_result": [
+                {
+                    "@type": "QueryResult",
+                    "@id": "qr1",
+                    "query_id": "cascade2",
+                    "bindings": {
+                        "lang": "\"en\"",
+                        "class_c": "1"
+                    },
+                    "result_set": "pandas object with the query results {?class_c : [1,1], ?label : [\"label class1\",\"label2 class 1\"], ?description : [\"descr 1 cl 1\",\"descr 2 cl 1\"] }"
+                },
+                {
+                    "@type": "QueryResult",
+                    "@id": "qr1",
+                    "query_id": "cascade2",
+                    "bindings": {
+                        "lang": "\"en\"",
+                        "class_c": "2"
+                    },
+                    "result_set": "pandas object with the query results {?class_c : [2,2], ?label : [\"label class2\",\"label2 class 2\"], ?description : [\"descr 1 cl 2\",\"descr 2 cl 2\"] }"
+                },
+                {
+                    "@type": "QueryResult",
+                    "@id": "qr1",
+                    "query_id": "cascade2",
+                    "bindings": {
+                        "lang": "\"en\"",
+                        "class_c": "3"
+                    },
+                    "result_set": "pandas object with the query results {?class_c : [3,3], ?label : [\"label class3\",\"label2 class 3\"], ?description : [\"descr 1 cl 3\",\"descr 2 cl 3\"] }"
+                }
+            ]
+        }
+    ]
 ```
 
+# Project manager module
+purpose: provided a project folder manage the input and output of the data and report generation. The project structure is predefined setting some conventions and expectations. This component is responsible for report generation using the project configuration and data. 
+input: path to a folder
+output: generated report 
 
-# Project reader
-
+Example project structure:
 ```bash
 /ProjectFolder
   /template
@@ -100,4 +138,12 @@ Example: resulting data source from executing
     main.html
   /output
   report.json
+```
+
+
+# Configuration class reader
+reading /writign the config file
+```json
+{
+}
 ```
