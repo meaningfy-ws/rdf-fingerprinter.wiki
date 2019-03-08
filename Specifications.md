@@ -27,34 +27,38 @@ purpose: build data context from the data sources such that it is directly usabl
 input: data source(s) and eventually additional configuration
 output: data context - a python dictionary(-like) structure ready to be used in/by the document template
 variations of data sources: 
-- simple CSV 
+- simple CSV - turns the CSV source into a data context
+- simple aggregated CSV - turns the CSV source into data context following an aggregation configuration
+- cascading query - turns a configuration of cascading queries into a data context (explained below)
 
 # Data Context class
 purpose: a class for keeping the data structure sain , always providing some (optional) contextual descriptions to the actual data object
 Example structure:
 ```json
-"data": {
+    "data": {
         "context": {},
         "data": [
-            {
-                "context": {},
-                "data": [
-                    1,
-                    2,
-                    3
-                ]
-            },
-            {
-                "context": {},
-                "data": [
-                    4,
-                    5,
-                    6
-                ]
-            }
+            {   "context": {},
+                "data": [1,2,3]},
+            {   "context": {},
+                "data": [4,5,6]}
         ]
     }
 ```
+
+# cascading query module
+purpose: provided a dataset and a configuration of cascading queries, execute the cascading queries according to the definition and generate a data context object 
+input: (a) a data source, (b) configuration of cascading queries
+output: data context 
+
+Example: configuration of cascading queries
+```json
+```
+
+Example: resulting data source from executing
+```json
+```
+
 
 # Project reader
 
