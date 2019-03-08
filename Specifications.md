@@ -13,7 +13,7 @@ exampels:
 
 # Project reader
 
-`bash
+`
 /ProjectFolder
   /template
     /fragments
