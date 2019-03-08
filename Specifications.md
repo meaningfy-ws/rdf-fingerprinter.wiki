@@ -13,7 +13,7 @@ exampels:
 
 # Project reader
 
-`
+```
 /ProjectFolder
   /template
     /fragments
@@ -22,4 +22,4 @@ exampels:
     main.html
   /output
   report.json
-`
+```
