@@ -51,8 +51,37 @@ purpose: provided a dataset and a configuration of cascading queries, execute th
 input: (a) a data source, (b) configuration of cascading queries
 output: data context 
 
-Example: configuration of cascading queries
+Example: configuration of cascading queries. The purpose of this cascading query is to first execute the top monst query and extract a set of list of values for *class_p* variable. The child query then is executed for every result in parent query resulting in just as many or fewer result sets containing values for *label* and *description*. This si in a way designed aggregation base on the sparql query results and variable bindings. The bindings are defined in the child structure refering to variables in the parent.
+
 ```json
+{
+            "@type": "Query",
+            "@id": "fingerprint",
+            "query_text": "here goes the escaped SPARQL query",
+            "query_file": "./query/fingerprint.rq"
+        },
+        {
+            "@type": "Query",
+            "@id": "cascade1",
+            "bound_constant": {
+                "s": "<http://publications.europa.eu/resource/authority/human-sex>"
+            },
+            "query_text": "select distinct ?class_p \\r\\nwhere {\\r\\n   ?s a ?class_p\\r\\n} \\r\\n",
+            "cascade_query": [
+                {
+                    "@type": "Query",
+                    "@id": "cascade2",
+                    "query_text": "select distinct ?label ?description\\r\\nwhere {\\r\\n   ?class_c rdfs:label|skos:prefLabel ?label .\\r\\n   ?class_c rdfs:comment|skos:definition ?description .\\r\\n   filter (lang(?label)=?lang && lang(?description)=?lang )\\r\\n} \\r\\n",
+                    "bound_varaibles": {
+                        "class_c": "class_p"
+                    },
+                    "bound_constant": {
+                        "lang": "\"en\""
+                    }
+                }
+            ]
+        }
+    ]
 ```
 
 Example: resulting data source from executing
