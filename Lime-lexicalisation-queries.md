@@ -10,7 +10,7 @@ The aim is to provide a set of SPARQL endpoints that generates basic LIME metada
 # SKOS & RDFS core model lexicalisation statistics
 
 ## Dataset level stats general
-lexicalisation statistics for [entire dataset] [skos core model] [general ^ per propeorty]
+lexicalisation statistics for [entire dataset] [skos core model] [general]
 ```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 
