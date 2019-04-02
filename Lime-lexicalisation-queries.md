@@ -9,7 +9,7 @@ The aim is to provide a set of SPARQL endpoints that generates basic LIME metada
 
 # SKOS core model
 ## dataset level stats
-`
+```
 PREFIX skos:<http://www.w3.org/2004/02/skos/core#>
 
 # lexicalisation statistics for [entire dataset] [skos core model] 
@@ -53,4 +53,4 @@ where
      }
   }
 } 
-`
+```
