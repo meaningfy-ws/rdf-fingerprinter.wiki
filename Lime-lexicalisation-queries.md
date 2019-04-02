@@ -2,8 +2,9 @@
 This page provides SPARQL queries for calculating LIME lexialisations for RDFS, SKOS and SKOS-XL lexicalisation models. 
 
 References:
-[Lime model](https://www.w3.org/community/ontolex/wiki/Final_Model_Specification#Metadata_.28lime.29)
-[Sandbox SPARQL endpoint](http://publications.europa.eu/webapi/rdf/sparql)
+
+* [Lime model](https://www.w3.org/community/ontolex/wiki/Final_Model_Specification#Metadata_.28lime.29)
+* [Sandbox SPARQL endpoint](http://publications.europa.eu/webapi/rdf/sparql)
 
 The aim is to provide a set of SPARQL endpoints that generates basic LIME metadata in the RDF and/or CSV forms. Primary descriptions are provided hrough instances of LexicalisationSet/ConceptualisationSet and partitions. 
 
