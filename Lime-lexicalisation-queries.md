@@ -1,5 +1,7 @@
 # Introduction
-This page provides SPARQL queries for calculating LIME lexialisations for RDFS, SKOS and SKOS-XL lexicalisation models. 
+This page provides SPARQL queries for calculating LIME lexialisations. The envisioned target lexiclaisation models are for RDFS, SKOS, SKOS-XL and LEMON. 
+
+Below is provided a set of queries for SKOS model, the same queries can be applied to RDFS or any other lexicalisation based on direct data properties. For SKOS-XL and LEMON lexiclisations more work needs to be done. 
 
 References:
 
@@ -8,7 +10,7 @@ References:
 
 The aim is to provide a set of SPARQL endpoints that generates basic LIME metadata in the RDF and/or CSV forms. Primary descriptions are provided hrough instances of LexicalisationSet/ConceptualisationSet and partitions. 
 
-# SKOS & RDFS core model lexicalisation statistics
+# SKOS core model lexicalisation statistics
 
 ## Dataset level stats general
 lexicalisation statistics for [entire dataset] [skos core model] [general]
@@ -23,7 +25,7 @@ where
   { select (count(distinct ?reference) as ?referencesTotal)
      {
        #?lexicalisationRelation have to be bound inside the sub-query to get a total
-       values ?lexicalisationRelation {skos:prefLabel skos:altLabel skos:hiddenLabel rdfs:label}  
+       values ?lexicalisationRelation {skos:prefLabel skos:altLabel skos:hiddenLabel}  
        ?reference ?lexicalisationRelation ?lexicalEntry .
      }
   }
@@ -32,7 +34,7 @@ where
   { select (count(distinct ?lexicalEntry) as ?lexicalEntriesTotal)
      {    
        #?lexicalisationRelation have to be bound inside the sub-query to get a total
-       values ?lexicalisationRelation {skos:prefLabel skos:altLabel skos:hiddenLabel rdfs:label}  
+       values ?lexicalisationRelation {skos:prefLabel skos:altLabel skos:hiddenLabel }  
        ?reference ?lexicalisationRelation ?lexicalEntry .
      }
   }
