@@ -1,4 +1,6 @@
-An example project is available [here](https://github.com/costezki/RDF-fingerprint-diff/tree/master/examples/fingerprinter_jinja/pub_css_ap). This page explains in detail the project structure. 
+This page provides additional details to the "getting started" section from the [Home page](https://github.com/costezki/RDF-fingerprint-diff/blob/master/README.md) 
+
+An example project is available [here](https://github.com/costezki/RDF-fingerprint-diff/tree/master/examples/fingerprinter_jinja/pub_css_ap). 
 
 # Project structure 
 
@@ -14,6 +16,8 @@ Finferprinter project is a folder structure based on the following a set of conv
 This is a sample configuration file. If only alpha dataset is specified then no diff is generated, otherwise when beta is available then the diff is automatically inserted into the project. The diff section of the configuration is needed only when beta dataset is available and means that only the structural columns are used to generate the diff, and then the sutructural columns are renamed to carry friendly column titles.  
 
 Please note that the paths specified in the configuration file can be relative or absolute, they are resolved by the project builder before usage. 
+
+Also the prefix.csv defines all the prefixes to be used in shortening the URIs. If none is provided then default ones will be generated in the form ns0, ns1 ns2...nsx. 
 
 ```json
 {
@@ -74,3 +78,13 @@ where
 group by ?stype ?p ?ootype ?propType
 order by ?stype ?p ?ootype ?propType
 ```
+
+# Running
+
+If the RDF fingerprinter is installed then to launch it simply run the fingerprinter (with no paramaters) in the project folder. 
+
+```bash
+cd <project folder>
+fingerprinter
+```
+
