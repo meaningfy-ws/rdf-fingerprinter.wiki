@@ -4,7 +4,7 @@ Need to migrate the report away from the Latex towards single page HTML5. Ideall
 
 Alternatively search for projects that implement some forms of document generation based on RDF structures. 
 
-One such technology is [SWP](SPARQL Web Pages - User Guide) highlighted [here]https://www.topquadrant.com/technology/sparql-web-pages-swp/). By the way I just discovered that TopBraid just made SWP available in all versions of TopbraidComposer (presumably the free one as well). Is there any independent SWP implementation? Can we mimic something like that with Mustache or implement the spec? 
+One such technology is [SWP](SPARQL Web Pages - User Guide) highlighted [here](https://www.topquadrant.com/technology/sparql-web-pages-swp/). By the way I just discovered that TopBraid just made SWP available in all versions of TopbraidComposer (presumably the free one as well). Is there any independent SWP implementation? Can we mimic something like that with Mustache or implement the spec? 
 
 Next is a list of possibly relevant projects:
 * Another project implement this goal of LODE and [WiDoco](https://github.com/dgarijo/Widoco) projects focusing on visualizing ontologies. 
