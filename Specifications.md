@@ -47,12 +47,79 @@ Example structure:
     }
 ```
 
-# Cascading query module
+# Cascading data constructor module [new specification]
+purpose: generate the data context (a tree document) from the input data source following the tree scheme described in the template
+
+provided a dataset and a configuration of cascading queries, execute the cascading queries according to the definition and generate a data context object 
+input: (a) a data source, (b) configuration of cascading queries
+output: data context (a tree document)
+
+```json
+{
+    "key1":{
+        "@entity": [ "ns1:concepScheme" ],
+        "skosxl:prefLabel" : {},
+    },
+
+    "key2":
+    {
+        "@type": "skos:Concept",
+        "@exclude": ["skos:broader"],
+        "@include": ["skos:prefLabel", "skos:altLabel"],
+        "skosxl:prefLabel" : {
+            "@include": ["skosxl:literalForm"],
+        },
+    },
+}
+```
+
+The above configuration is transformed into four SPARQL queries as presented below
+```sparql
+# 1st level key1
+select ?subject ?predicate ?object
+{
+	VALUES ?subject { ns1:concepScheme }
+	VALUES ?predicate { skosxl:prefLabel }
+    ?subject ?predicate ?object .    
+}
+
+# 2nd level key1
+select ?subject ?predicate ?object
+{
+	VALUES ?subject { "skosxl:prefLabel URI or bNode" }	
+    ?subject ?predicate ?object .
+
+    FILTER ( ?predicate NOT IN {dct:modified, } )
+}
+
+
+#1st level key2
+select ?subject ?predicate ?object
+{
+	VALUES ?type { skos:Concept }
+	?subject a ?type .
+
+	VALUES ?predicate { skos:prefLabel skos:altLabel }
+    ?subject ?predicate ?object .
+
+}
+
+#2nd level key2
+select ?subject ?predicate ?object
+{
+	VALUES ?subject { "skosxl:prefLabel URI or bNode" }
+	VALUES ?predicate { skosxl:literalForm }
+    ?subject ?predicate ?object .
+}
+```
+
+
+# Cascading query module [old specification]
 purpose: provided a dataset and a configuration of cascading queries, execute the cascading queries according to the definition and generate a data context object 
 input: (a) a data source, (b) configuration of cascading queries
 output: data context 
 
-Example: configuration of cascading queries. The purpose of this cascading query is to first execute the top monst query and extract a set of list of values for *class_p* variable. The child query then is executed for every result in parent query resulting in just as many or fewer result sets containing values for *label* and *description*. This si in a way designed aggregation base on the sparql query results and variable bindings. The bindings are defined in the child structure refering to variables in the parent.
+Example: configuration of cascading queries. The purpose of this cascading query is to first execute the topmost query and extract a set of list of values for *class_p* variable. The child query then is executed for every result in parent query resulting in just as many or fewer result sets containing values for *label* and *description*. This is in a way designed aggregation base on the SPARQL query results and variable bindings. The bindings are defined in the child structure referring to variables in the parent.
 
 ```json
 {
@@ -134,7 +201,7 @@ Example: resulting data source from executing
 
 # Project manager module
 purpose: provided a project folder manage the input and output of the data and report generation. The project structure is predefined setting some conventions and expectations. This component is responsible for report generation using the project configuration and data. 
-input: path to a folder
+input: the path to a folder
 output: generated report 
 
 Example project structure:
